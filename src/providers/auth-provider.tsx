@@ -1,6 +1,6 @@
 import type { User } from '@/types'
 import { api } from '@convex/_generated/api'
-import { useConvex } from 'convex/react'
+import { useConvex, useConvexAuth } from 'convex/react'
 import { createContext, useContext, useEffect, useState } from 'react'
 
 export type AuthContextType = {
@@ -15,10 +15,12 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const [user, setUser] = useState<User | null>(null)
   const [loading, setLoading] = useState(true)
   const convex = useConvex()
+  const convexAuth = useConvexAuth()
 
   useEffect(() => {
     const init = async () => {
       try {
+        if(convexAuth.isLoading) return
         const currentUser = await convex.query(api.users.me)
         setUser(currentUser)
         setLoading(false)
@@ -29,7 +31,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     }
 
     init()
-  }, [])
+  }, [convexAuth.isLoading])
 
   return (
     <AuthContext.Provider value={{ user, setUser, loading }}>

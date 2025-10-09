@@ -2,12 +2,11 @@ import {
   customMutation,
   customQuery,
 } from 'convex-helpers/server/customFunctions'
-import { v } from 'convex/values'
 import { mutation, query } from './_generated/server'
 import { getCurrentUser } from './users'
 
 export const authQuery = customQuery(query, {
-  args: { apiToken: v.id('api_tokens') },
+  args: {},
   input: async (ctx) => {
     const user = await getCurrentUser(ctx)
 
@@ -23,7 +22,7 @@ export const authQuery = customQuery(query, {
 })
 
 export const authMutation = customMutation(mutation, {
-  args: { apiToken: v.id('api_tokens') },
+  args: {},
   input: async (ctx) => {
     const user = await getCurrentUser(ctx)
 

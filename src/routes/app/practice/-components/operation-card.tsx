@@ -1,10 +1,8 @@
 import { Check } from 'lucide-react'
-import { type Operation } from '../practice-store'
 
 interface OperationCardProps {
   icon: React.ReactNode
   label: string
-  operation: Operation
   isSelected: boolean
   onClick: () => void
   className?: string

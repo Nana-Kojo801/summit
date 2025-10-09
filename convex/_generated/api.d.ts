@@ -15,6 +15,7 @@ import type {
 } from "convex/server";
 import type * as customFunctions from "../customFunctions.js";
 import type * as http from "../http.js";
+import type * as practicePresets from "../practicePresets.js";
 import type * as users from "../users.js";
 
 /**
@@ -28,6 +29,7 @@ import type * as users from "../users.js";
 declare const fullApi: ApiFromModules<{
   customFunctions: typeof customFunctions;
   http: typeof http;
+  practicePresets: typeof practicePresets;
   users: typeof users;
 }>;
 export declare const api: FilterApi<

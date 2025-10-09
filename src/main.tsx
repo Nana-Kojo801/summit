@@ -12,6 +12,7 @@ import reportWebVitals from './reportWebVitals.ts'
 import { AuthProvider } from './providers/auth-provider.tsx'
 import { useAuth } from './providers/auth-provider.tsx'
 import SplashScreen from './components/splash-screen.tsx'
+import { useConvexAuth } from 'convex/react'
 // Create a new router instance
 
 const ConvexTanStackQueryProviderContext =
